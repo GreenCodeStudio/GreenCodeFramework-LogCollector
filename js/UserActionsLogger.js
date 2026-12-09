@@ -51,7 +51,7 @@ export class UserActionsLogger {
             let timePassed = +new Date() - this.lastSend;
             if (!this.lastSend || timePassed >= 5000) {
                 this.lastSend = new Date();
-                Ajax.FrontendLogCollector.logCustom(this.lastInitInfo?.pageOpenIdentifier, 'custom_pointerActivity', this.eventsQueue)
+                Ajax.FrontendLogCollector.logCustom(this.lastInitInfo?.pageOpenIdentifier, 'pointerActivity', this.eventsQueue)
                 this.eventsQueue = [];
             } else {
                 setTimeout(() => this.sendIfNeeded(), timePassed - 5000);
